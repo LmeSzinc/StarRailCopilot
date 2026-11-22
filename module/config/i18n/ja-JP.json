@@ -97,42 +97,42 @@
   },
   "Emulator": {
     "_info": {
-      "name": "Emulator._info.name",
-      "help": "Emulator._info.help"
+      "name": "エミュレーター設定",
+      "help": ""
     },
     "Serial": {
-      "name": "Emulator.Serial.name",
-      "help": "Emulator.Serial.help"
+      "name": "エミュレーターの Serial",
+      "help": "一般的なエミュレーターの Serial は以下のリストを参照してください\n\"auto\" を指定するとエミュレーターを自動検出します。複数のエミュレーターが起動している場合や、自動検出に対応していないエミュレーターを使用する場合は \"auto\" が使えないため、手動で入力する必要があります\n\nエミュレーターのデフォルト Serial：\n- BlueStacks 127.0.0.1:5555\n- BlueStacks4 Hyper-V 版は \"bluestacks4-hyperv\" で自動接続、マルチインスタンスは \"bluestacks4-hyperv-2\" のように指定\n- BlueStacks5 Hyper-V 版は \"bluestacks5-hyperv\" で自動接続、マルチインスタンスは \"bluestacks5-hyperv-1\" のように指定\n- NoxPlayer 127.0.0.1:62001\n- NoxPlayer 64bit 127.0.0.1:59865\n- MuMuPlayer/MuMuPlayer X 127.0.0.1:7555\n- MuMuPlayer12 127.0.0.1:16384\n- MEmu Player 127.0.0.1:21503\n- LDPlayer emulator-5554 または 127.0.0.1:5555\n- WSA は \"wsa-0\" を指定するとゲームがバックグラウンドで動作します（サードパーティ製ソフトでの操作または終了が必要です）\n複数のエミュレーターインスタンスが起動している場合、デフォルトの Serial はそのうち 1 つに割り当てられ、残りは競合を避けるために別の Serial を使用します\nconsole.bat で `adb devices` を実行して確認するか、エミュレーターの公式ドキュメントに従って入力してください"
     },
     "GameClient": {
-      "name": "Emulator.GameClient.name",
-      "help": "Emulator.GameClient.help",
-      "android": "android",
-      "cloud_android": "cloud_android"
+      "name": "ゲームクライアント",
+      "help": "クラウドゲームを選択すると、自動で待機列に並んでログインします。クラウドゲームは現在中国サーバーのみ対応しています",
+      "android": "アンドロイド版",
+      "cloud_android": "クラウドゲームのアンドロイド版"
     },
     "PackageName": {
-      "name": "Emulator.PackageName.name",
-      "help": "Emulator.PackageName.help",
-      "auto": "auto",
-      "CN-Official": "CN-Official",
-      "CN-Bilibili": "CN-Bilibili",
-      "VN-Official": "VN-Official",
-      "OVERSEA-America": "OVERSEA-America",
-      "OVERSEA-Asia": "OVERSEA-Asia",
-      "OVERSEA-Europe": "OVERSEA-Europe",
-      "OVERSEA-TWHKMO": "OVERSEA-TWHKMO"
+      "name": "ゲームサーバー",
+      "help": "海外サーバーの地域は判別できないため、手動でサーバーを選択してください",
+      "auto": "自動検出",
+      "CN-Official": "[国服]-公式",
+      "CN-Bilibili": "[国服]-Bilibili",
+      "VN-Official": "[ベトナム]-公式",
+      "OVERSEA-America": "[海外]-アメリカ",
+      "OVERSEA-Asia": "[海外]-アジア",
+      "OVERSEA-Europe": "[海外]-ヨーロッパ",
+      "OVERSEA-TWHKMO": "[海外]-台湾・香港・マカオ"
     },
     "GameLanguage": {
-      "name": "Emulator.GameLanguage.name",
-      "help": "Emulator.GameLanguage.help",
-      "auto": "auto",
-      "cn": "cn",
-      "en": "en"
+      "name": "ゲーム内テキストの言語",
+      "help": "現在は簡体字中国語と英語のみ対応しています。ゲーム内のテキスト言語をいずれかに設定してください",
+      "auto": "自動検出",
+      "cn": "簡体字中国語",
+      "en": "English"
     },
     "ScreenshotMethod": {
-      "name": "Emulator.ScreenshotMethod.name",
-      "help": "Emulator.ScreenshotMethod.help",
-      "auto": "auto",
+      "name": "スクリーンショット方法",
+      "help": "自動選択を使用すると、パフォーマンステストを実行して最速のスクリーンショット方法に自動で変更します\n一般的な速度: DroidCast_raw >> aScreenCap_nc > ADB_nc >>> aScreenCap > uiautomator2 ~= ADB\nツール - パフォーマンステスト を実行して最速の方法を確認してください",
+      "auto": "最速を自動選択",
       "ADB": "ADB",
       "ADB_nc": "ADB_nc",
       "uiautomator2": "uiautomator2",
@@ -145,97 +145,97 @@
       "ldopengl": "ldopengl"
     },
     "ControlMethod": {
-      "name": "Emulator.ControlMethod.name",
-      "help": "Emulator.ControlMethod.help",
+      "name": "エミュレーターの操作方法",
+      "help": "速度: MaaTouch = minitouch >>> uiautomator2 ~= ADB\nMaaTouch を推奨します",
       "minitouch": "minitouch",
       "MaaTouch": "MaaTouch"
     },
     "CloudPriorQueue": {
-      "name": "Emulator.CloudPriorQueue.name",
-      "help": "Emulator.CloudPriorQueue.help"
+      "name": "クラウドゲームで星雲コインを使って優先的に待機列に並ぶ",
+      "help": ""
     },
     "AdbRestart": {
-      "name": "Emulator.AdbRestart.name",
-      "help": "Emulator.AdbRestart.help"
+      "name": "デバイスが見つからないときに adb の再起動を試みる",
+      "help": ""
     }
   },
   "EmulatorInfo": {
     "_info": {
-      "name": "EmulatorInfo._info.name",
-      "help": "EmulatorInfo._info.help"
+      "name": "エミュレーター設定",
+      "help": "以下の値は Serial に応じて自動入力されます。意味が分からない場合は変更しないでください"
     },
     "Emulator": {
-      "name": "EmulatorInfo.Emulator.name",
-      "help": "EmulatorInfo.Emulator.help",
-      "auto": "auto",
+      "name": "エミュレーターの種類",
+      "help": "",
+      "auto": "自動検出",
       "NoxPlayer": "NoxPlayer",
-      "NoxPlayer64": "NoxPlayer64",
-      "BlueStacks4": "BlueStacks4",
-      "BlueStacks5": "BlueStacks5",
-      "BlueStacks4HyperV": "BlueStacks4HyperV",
-      "BlueStacks5HyperV": "BlueStacks5HyperV",
-      "LDPlayer3": "LDPlayer3",
-      "LDPlayer4": "LDPlayer4",
-      "LDPlayer9": "LDPlayer9",
-      "LDPlayer14": "LDPlayer14",
+      "NoxPlayer64": "NoxPlayer 64bit",
+      "BlueStacks4": "BlueStacks 4",
+      "BlueStacks5": "BlueStacks 5",
+      "BlueStacks4HyperV": "BlueStacks 4 Hyper-V",
+      "BlueStacks5HyperV": "BlueStacks 5 Hyper-V",
+      "LDPlayer3": "LDPlayer 3",
+      "LDPlayer4": "LDPlayer 4",
+      "LDPlayer9": "LDPlayer 9",
+      "LDPlayer14": "LDPlayer 14",
       "MuMuPlayer": "MuMuPlayer",
-      "MuMuPlayerX": "MuMuPlayerX",
-      "MuMuPlayer12": "MuMuPlayer12",
+      "MuMuPlayerX": "MuMuPlayer X",
+      "MuMuPlayer12": "MuMuPlayer 12",
       "MEmuPlayer": "MEmuPlayer"
     },
     "name": {
-      "name": "EmulatorInfo.name.name",
-      "help": "EmulatorInfo.name.help"
+      "name": "エミュレーターのインスタンス名",
+      "help": ""
     },
     "path": {
-      "name": "EmulatorInfo.path.name",
-      "help": "EmulatorInfo.path.help"
+      "name": "エミュレーターのインストール先",
+      "help": ""
     }
   },
   "Error": {
     "_info": {
-      "name": "Error._info.name",
-      "help": "Error._info.help"
+      "name": "デバッグ設定",
+      "help": ""
     },
     "Restart": {
-      "name": "Error.Restart.name",
-      "help": "Error.Restart.help",
-      "game": "game",
-      "game_emulator": "game_emulator"
+      "name": "エラー時にゲームを再起動",
+      "help": "",
+      "game": "ゲームを再起動",
+      "game_emulator": "エミュレーターとゲームを再起動"
     },
     "SaveError": {
-      "name": "Error.SaveError.name",
-      "help": "Error.SaveError.help"
+      "name": "例外を記録",
+      "help": "例外とログをディレクトリに保存し、確認や共有に使えるようにします"
     },
     "ScreenshotLength": {
-      "name": "Error.ScreenshotLength.name",
-      "help": "Error.ScreenshotLength.help"
+      "name": "例外発生時に保存するスクリーンショット数",
+      "help": "例外が発生したときに保存するスクリーンショットの枚数です"
     },
     "OnePushConfig": {
-      "name": "Error.OnePushConfig.name",
-      "help": "Error.OnePushConfig.help"
+      "name": "エラー通知の設定",
+      "help": "処理できない例外が発生したとき、Onepush でメッセージを送信します。設定方法は次のドキュメントを参照してください：\nhttps://github.com/LmeSzinc/AzurLaneAutoScript/wiki/Onepush-configuration-%5BEN%5D"
     }
   },
   "Optimization": {
     "_info": {
-      "name": "Optimization._info.name",
-      "help": "Optimization._info.help"
+      "name": "最適化設定",
+      "help": ""
     },
     "ScreenshotInterval": {
-      "name": "Optimization.ScreenshotInterval.name",
-      "help": "Optimization.ScreenshotInterval.help"
+      "name": "スクリーンショットの間隔を X 秒に制限",
+      "help": "2 回のスクリーンショットの最小間隔です。0.1 ~ 0.3 の範囲で指定でき、高性能な PC では CPU 使用率を抑えられます"
     },
     "CombatScreenshotInterval": {
-      "name": "Optimization.CombatScreenshotInterval.name",
-      "help": "Optimization.CombatScreenshotInterval.help"
+      "name": "戦闘中のスクリーンショット間隔を X 秒に制限",
+      "help": "2 回のスクリーンショットの最小間隔です。0.1 ~ 1.0 の範囲で指定でき、戦闘中の CPU 使用率を抑えられます"
     },
     "WhenTaskQueueEmpty": {
-      "name": "Optimization.WhenTaskQueueEmpty.name",
-      "help": "Optimization.WhenTaskQueueEmpty.help",
-      "stay_there": "stay_there",
-      "goto_main": "goto_main",
-      "close_game": "close_game",
-      "close_emulator": "close_emulator"
+      "name": "タスクキューが空になったとき",
+      "help": "保留中のタスクがないときにゲームを終了します。CPU 使用率を抑えられます",
+      "stay_there": "その場に留まる",
+      "goto_main": "メイン画面へ移動",
+      "close_game": "ゲームを終了",
+      "close_emulator": "エミュレーターを終了"
     }
   },
   "Dungeon": {

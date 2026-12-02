@@ -68,6 +68,10 @@ Weekly:
       - RogueStorage
       - RogueBlessing
       - RogueDebug
+    DivergentUniverse:
+      - Scheduler
+      - DivergentUniverse
+      - DivergentStorage
 
 # ==================== Tool ====================
 

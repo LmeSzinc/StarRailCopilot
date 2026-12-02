@@ -62,6 +62,10 @@
       "name": "Task.Rogue.name",
       "help": "Task.Rogue.help"
     },
+    "DivergentUniverse": {
+      "name": "Divergent Universe",
+      "help": ""
+    },
     "Daemon": {
       "name": "Task.Daemon.name",
       "help": "Task.Daemon.help"
@@ -1738,6 +1742,54 @@
     },
     "SimulatedUniverse": {
       "name": "模擬宇宙",
+      "help": ""
+    }
+  },
+  "DivergentUniverse": {
+    "_info": {
+      "name": "Divergent Universe Settings",
+      "help": "Clear Standard Operation of Divergent Universe every week for weekly points, delay to next week once reached the limit. Currently supports Simplified Chinese game text only"
+    },
+    "Mode": {
+      "name": "Mode",
+      "help": "Periodic Operation can be cleared once a week and starts with equations so it is faster. With \"Periodic Operation first\", Standard Operation will be run after Periodic Operation is finished this week",
+      "periodic": "Periodic Operation first",
+      "standard": "Standard Operation"
+    },
+    "Difficulty": {
+      "name": "Difficulty",
+      "help": "No points will be given if Equilibrium Level is far higher than the difficulty, usually choose 5",
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5"
+    },
+    "Team": {
+      "name": "Preset Team",
+      "help": "Use preset team in game",
+      "0": "Use current team",
+      "1": "Team 1",
+      "2": "Team 2",
+      "3": "Team 3",
+      "4": "Team 4",
+      "5": "Team 5",
+      "6": "Team 6",
+      "7": "Team 7",
+      "8": "Team 8",
+      "9": "Team 9",
+      "10": "Team 10",
+      "11": "Team 11",
+      "12": "Team 12"
+    }
+  },
+  "DivergentStorage": {
+    "_info": {
+      "name": "Divergent Universe Storage",
+      "help": ""
+    },
+    "DivergentUniverse": {
+      "name": "Weekly Points",
       "help": ""
     }
   },

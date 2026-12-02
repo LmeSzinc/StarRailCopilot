@@ -2525,6 +2525,82 @@
       }
     }
   },
+  "DivergentUniverse": {
+    "Scheduler": {
+      "Enable": {
+        "type": "checkbox",
+        "value": false,
+        "option": [
+          true,
+          false
+        ]
+      },
+      "NextRun": {
+        "type": "datetime",
+        "value": "2020-01-01 00:00:00",
+        "validate": "datetime"
+      },
+      "Command": {
+        "type": "input",
+        "value": "DivergentUniverse",
+        "display": "hide"
+      },
+      "ServerUpdate": {
+        "type": "input",
+        "value": "04:00",
+        "display": "hide"
+      }
+    },
+    "DivergentUniverse": {
+      "Mode": {
+        "type": "select",
+        "value": "periodic",
+        "option": [
+          "periodic",
+          "standard"
+        ]
+      },
+      "Difficulty": {
+        "type": "select",
+        "value": 5,
+        "option": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "Team": {
+        "type": "select",
+        "value": 1,
+        "option": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    },
+    "DivergentStorage": {
+      "DivergentUniverse": {
+        "type": "stored",
+        "value": {},
+        "display": "display",
+        "stored": "StoredDivergentUniverse",
+        "color": "#c4a5ff"
+      }
+    }
+  },
   "Daemon": {
     "Daemon": {
       "Enable": {

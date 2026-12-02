@@ -3,6 +3,16 @@ from module.base.button import Button, ButtonWrapper
 # This file was auto-generated, do not modify it manually. To generate:
 # ``` python -m dev_tools.button_extract ```
 
+DU_BACK = ButtonWrapper(
+    name='DU_BACK',
+    share=Button(
+        file='./assets/share/divergent/ui/DU_BACK.png',
+        area=(1212, 22, 1248, 54),
+        search=(1192, 2, 1268, 74),
+        color=(61, 58, 58),
+        button=(1212, 22, 1248, 54),
+    ),
+)
 DU_BLANK_CLOSE = ButtonWrapper(
     name='DU_BLANK_CLOSE',
     share=Button(

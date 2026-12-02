@@ -6,7 +6,7 @@ from tasks.divergent.assets.assets_divergent_ui import *
 from tasks.divergent.choice import DivergentChoice
 from tasks.divergent.domain import DivergentDomain
 from tasks.divergent.entry import DivergentEntry
-from tasks.divergent.ui import TEXT_CONTINUE, TEXT_EVENT, TEXT_LAUNCH, TEXT_MODE_SELECT, TEXT_RETURN_MAIN, TEXT_STANDARD_OPERATION
+from tasks.divergent.ui import TEXT_CONTINUE, TEXT_EVENT, TEXT_VIEW, TEXT_LAUNCH, TEXT_MODE_SELECT, TEXT_RETURN_MAIN, TEXT_STANDARD_OPERATION
 from tasks.rogue.assets.assets_rogue_weekly import REWARD_CLOSE
 
 
@@ -89,8 +89,6 @@ class DivergentUniverse(DivergentDomain, DivergentChoice, DivergentEntry):
                     self.device.click(button)
                     self.interval_reset(DU_BLANK_CLOSE, interval=2)
                 continue
-            if not self.is_in_du_page():
-                continue
             # Launch page, having a run in progress
             button = self.du_find_text(bottom, TEXT_CONTINUE)
             if button is not None:
@@ -99,9 +97,11 @@ class DivergentUniverse(DivergentDomain, DivergentChoice, DivergentEntry):
                     self.device.click(button)
                     self.interval_reset(DU_START, interval=3)
                 continue
-            # Launch page
+            # Launch page, header is covered if team list is opened
             if self.du_find_text(bottom, TEXT_LAUNCH) is not None:
                 self.handle_du_launch()
+                continue
+            if not self.is_in_du_page():
                 continue
             title = self.du_title()
             if not title:
@@ -110,6 +110,13 @@ class DivergentUniverse(DivergentDomain, DivergentChoice, DivergentEntry):
                 self.handle_du_mode_select()
                 continue
             if TEXT_STANDARD_OPERATION in title:
+                continue
+            # Pages that view cards or blessings, entered by accident
+            if TEXT_VIEW in title:
+                if self.interval_is_reached(DU_BACK, interval=2):
+                    logger.info(f'DU back from {title}')
+                    self.device.click(DU_BACK)
+                    self.interval_reset(DU_BACK, interval=2)
                 continue
             # Events
             if title.startswith(TEXT_EVENT):

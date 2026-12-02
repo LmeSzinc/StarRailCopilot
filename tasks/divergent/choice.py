@@ -4,7 +4,7 @@ from module.base.utils import area_pad
 from module.exception import GameStuckError
 from module.logger import logger
 from tasks.divergent.assets.assets_divergent_ui import *
-from tasks.divergent.ui import DivergentUI, OcrDivergent, TEXT_CONFIRM
+from tasks.divergent.ui import DivergentUI, OcrDivergent, TEXT_CONFIRM, TEXT_STATION, TEXT_STATION_PILE
 
 # Area types on station cards, the former the better.
 # Combat is the most reliable to automate, then domains that the door can be entered directly.
@@ -15,12 +15,10 @@ STATION_PRIORITY = [
 ]
 # Masks at run start, the former the better. Others are chosen by order.
 MASK_PRIORITY = ['战车面具', '斗士面具', '囧面具']
-# Options that require choosing an additional target, which is not handled
-TEXT_AVOID = ['指定']
-# Default card to click if no rule matched, first card of 3-card choices
+# Default card to click if no text detected, first card of 3-card choices
 DEFAULT_CARD = ClickButton((250, 270, 350, 330), name='DU_CARD_1')
-# x of each card in 3-card choices
-CARD_COLUMNS = [(0, 427), (427, 853), (853, 1280)]
+# Area that names of cards are in
+CARD_NAME_AREA = (100, 280, 1280, 460)
 
 
 class DivergentChoice(DivergentUI):
@@ -38,7 +36,7 @@ class DivergentChoice(DivergentUI):
         Decide which card to choose in current page.
 
         Returns:
-            ClickButton:
+            ClickButton: Or None if cards are not loaded
         """
         ocr = OcrDivergent(OCR_DU_CHOICE)
         results = ocr.detect_and_ocr(self.device.image)
@@ -50,6 +48,11 @@ class DivergentChoice(DivergentUI):
             result = stations[0]
             logger.info(f'DU choice station: {result.ocr_text} from {[r.ocr_text for r in stations]}')
             return ClickButton(area_pad(result.box, pad=-2), name=f'STATION_{result.ocr_text}')
+
+        if any(text in title for text in TEXT_STATION):
+            # Station cards are still flying in
+            logger.info('DU choice station cards not loaded')
+            return None
 
         # Masks
         masks = [r for r in results if r.ocr_text.endswith('面具') and r.box[2] < 640]
@@ -65,20 +68,14 @@ class DivergentChoice(DivergentUI):
             logger.info(f'DU choice mask: {result.ocr_text} from {[r.ocr_text for r in masks]}')
             return ClickButton(area_pad(result.box, pad=-2), name=f'MASK_{result.ocr_text}')
 
-        # Avoid options that need additional target
-        avoid = set()
-        for result in results:
-            if any(text in result.ocr_text for text in TEXT_AVOID):
-                x = (result.box[0] + result.box[2]) / 2
-                for index, (left, right) in enumerate(CARD_COLUMNS):
-                    if left <= x < right:
-                        avoid.add(index)
-        if avoid and len(avoid) < len(CARD_COLUMNS):
-            for index, (left, right) in enumerate(CARD_COLUMNS):
-                if index not in avoid:
-                    x = (left + right) // 2
-                    logger.info(f'DU choice card {index + 1}, avoid={sorted(avoid)}')
-                    return ClickButton((x - 50, 270, x + 50, 330), name=f'DU_CARD_{index + 1}')
+        # First card, the leftmost text among card names.
+        # Number of cards varies from 2 to 3, so cards are not at fixed positions.
+        cards = [r for r in results if CARD_NAME_AREA[1] <= (r.box[1] + r.box[3]) / 2 <= CARD_NAME_AREA[3]
+                 and r.box[0] >= CARD_NAME_AREA[0] and r.ocr_text not in TEXT_STATION_PILE]
+        if cards:
+            result = min(cards, key=lambda r: r.box[0])
+            logger.info(f'DU choice first card: {result.ocr_text}')
+            return ClickButton(area_pad(result.box, pad=-2), name='DU_CARD_1')
 
         logger.info('DU choice default card')
         return DEFAULT_CARD
@@ -112,6 +109,8 @@ class DivergentChoice(DivergentUI):
             return True
 
         target = self._du_choice_target(title)
+        if target is None:
+            return False
         self.device.click(target)
         self._du_choice_selected = True
         self._du_choice_timer.reset()

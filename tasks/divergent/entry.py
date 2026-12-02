@@ -1,3 +1,5 @@
+import re
+
 from module.base.button import ClickButton
 from module.base.timer import Timer
 from module.exception import RequestHumanTakeover
@@ -14,6 +16,7 @@ from tasks.divergent.ui import (
 from tasks.rogue.assets.assets_rogue_weekly import REWARD_CLOSE
 
 TEXT_TEAM = '队伍'
+REGEX_TEAM = re.compile(r'队伍(\d+)$')
 TEXT_TEAM_ENABLED = '已启用'
 
 
@@ -151,7 +154,8 @@ class DivergentEntry(DungeonUI, DivergentUI):
         interval = Timer(2, count=4)
         for _ in self.loop(timeout=40):
             results = ocr.detect_and_ocr(self.device.image)
-            rows = [r for r in results if r.ocr_text.startswith(TEXT_TEAM) and r.ocr_text[len(TEXT_TEAM):].isdigit()]
+            # Favourite team has a star before its name, "★队伍1"
+            rows = [r for r in results if REGEX_TEAM.search(r.ocr_text)]
             if not rows:
                 # Team panel not opened or at character list
                 if not interval.reached():
@@ -164,14 +168,17 @@ class DivergentEntry(DungeonUI, DivergentUI):
                 continue
             row = None
             for r in rows:
-                if r.ocr_text == name:
+                if int(REGEX_TEAM.search(r.ocr_text).group(1)) == index:
                     row = r
             if row is None:
                 if swipe >= 6:
                     logger.error(f'Preset team {index} not found')
                     return False
                 if interval.reached():
-                    self.device.swipe((245, 560), (245, 260), duration=(0.3, 0.4))
+                    if min(int(REGEX_TEAM.search(r.ocr_text).group(1)) for r in rows) > index:
+                        self.device.swipe((245, 260), (245, 560), duration=(0.3, 0.4))
+                    else:
+                        self.device.swipe((245, 560), (245, 260), duration=(0.3, 0.4))
                     swipe += 1
                     interval.reset()
                 continue

@@ -20,6 +20,12 @@ TEXT_PERIODIC_OPERATION = '周期演算'
 TEXT_UNFINISHED = '未完成'
 TEXT_RETURN_MAIN = '返回主界面'
 TEXT_EVENT = '事件'
+# Pages that view something, entered by accident
+TEXT_VIEW = '查看'
+# Choosing a station card
+TEXT_STATION = ['下一站', '站点卡']
+# Piles of station cards, not cards
+TEXT_STATION_PILE = ['待抽区', '弃牌区']
 # Interactions in map
 TEXT_INTERACT_DOOR = '随意门'
 TEXT_INTERACT_OTHERS = ['事件', '战利品']

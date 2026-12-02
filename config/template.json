@@ -326,6 +326,22 @@
       "DebugMode": false
     }
   },
+  "DivergentUniverse": {
+    "Scheduler": {
+      "Enable": false,
+      "NextRun": "2020-01-01 00:00:00",
+      "Command": "DivergentUniverse",
+      "ServerUpdate": "04:00"
+    },
+    "DivergentUniverse": {
+      "Mode": "periodic",
+      "Difficulty": 5,
+      "Team": 1
+    },
+    "DivergentStorage": {
+      "DivergentUniverse": {}
+    }
+  },
   "Daemon": {
     "Daemon": {
       "Enable": true,

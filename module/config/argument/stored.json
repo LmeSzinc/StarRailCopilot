@@ -1233,5 +1233,18 @@
     },
     "order": 0,
     "color": "#8fb5fe"
+  },
+  "DivergentUniverse": {
+    "name": "DivergentUniverse",
+    "path": "DivergentUniverse.DivergentStorage.DivergentUniverse",
+    "i18n": "DivergentStorage.DivergentUniverse.name",
+    "stored": "StoredDivergentUniverse",
+    "attrs": {
+      "time": "2020-01-01 00:00:00",
+      "total": 0,
+      "value": 0
+    },
+    "order": 0,
+    "color": "#c4a5ff"
   }
 }

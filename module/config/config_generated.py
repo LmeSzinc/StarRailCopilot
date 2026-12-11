@@ -237,6 +237,14 @@ class GeneratedConfig:
     # Group `RogueStorage`
     RogueStorage_SimulatedUniverse = {}
 
+    # Group `DivergentUniverse`
+    DivergentUniverse_Mode = 'periodic'  # periodic, standard
+    DivergentUniverse_Difficulty = 5  # 1, 2, 3, 4, 5
+    DivergentUniverse_Team = 1  # 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12
+
+    # Group `DivergentStorage`
+    DivergentStorage_DivergentUniverse = {}
+
     # Group `Ornament`
     Ornament_Dungeon = 'Divergent_Universe_Eternal_Comedy'  # Divergent_Universe_Dramatis_Personae, Divergent_Universe_Bugs_Incoming, Divergent_Universe_Gilded_Recollection, Divergent_Universe_Within_the_West_Wind, Divergent_Universe_Moonlit_Blood, Divergent_Universe_Unceasing_Strife, Divergent_Universe_Famished_Worker, Divergent_Universe_Eternal_Comedy, Divergent_Universe_To_Sweet_Dreams, Divergent_Universe_Pouring_Blades, Divergent_Universe_Fruit_of_Evil, Divergent_Universe_Permafrost, Divergent_Universe_Gentle_Words, Divergent_Universe_Smelted_Heart, Divergent_Universe_Untoppled_Walls
     Ornament_Team40 = 0  # 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12

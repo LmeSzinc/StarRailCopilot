@@ -5,20 +5,18 @@ from dev_tools.keywords.base import UI_LANGUAGES, GenerateKeyword
 from module.config.deep import deep_get
 
 
-def resort(dic: dict):
-    # Poor assigment sort for 2.2
-    order = [
-        1008, 1007, 1006, 1005, 1004, 1003, 1002, 1001,
-        3001, 2001, 4001,
-        5008, 5006, 5005, 5003, 5002, 5007, 5004, 5001,
-    ]
-    out = {}
-    for index in order:
-        value = dic.pop(index)
-        out[index] = value
-    for k, v, in dic.items():
-        out[k] = v
-    return out
+def resort(dic: dict, harvest_data: list = None):
+    # Display groups in order, then assignments by descending in-game order.
+    if harvest_data is None:
+        harvest_data = GenerateKeyword.read_file('./ExcelOutput/ExpeditionHarvestData.json')
+    order = {
+        deep_get(expedition, 'ExpeditionID'): (
+            deep_get(expedition, 'Group', default=float('inf')),
+            -deep_get(expedition, 'Order', default=0),
+        )
+        for expedition in harvest_data
+    }
+    return dict(sorted(dic.items(), key=lambda item: order.get(item[0], (float('inf'), 0))))
 
 
 @cache
@@ -28,18 +26,23 @@ def get_assignment_entry_data():
         dict: key - assignment text_id
               value - text_id of reward items
     """
-    expedition_namehash_to_id = {
-        deep_get(expedition, 'Name.Hash'): deep_get(expedition, 'ExpeditionID')
+    expeditions = {
+        deep_get(expedition, 'ExpeditionID'): expedition
         for expedition in GenerateKeyword.read_file('./ExcelOutput/ExpeditionData.json')
     }
-    rev = {v: k for k, v in expedition_namehash_to_id.items()}
-    rev = resort(rev)
-    expedition_namehash_to_id = {v: k for k, v in rev.items()}
     expedition_id_to_reward_id = {
         deep_get(expedition, 'ExpeditionID'): deep_get(expedition, 'RewardID')
         for expedition in GenerateKeyword.read_file('./ExcelOutput/ExpeditionReward.json')
         if deep_get(expedition, 'Duration') == 4 and deep_get(expedition, 'AvatarNum') == 2
     }
+    harvest_expeditions = GenerateKeyword.read_file('./ExcelOutput/ExpeditionHarvestData.json')
+    # Harvest data defines the current in-game assignment names and new entries,
+    # while ExpeditionReward preserves legacy reward item display order.
+    for expedition in harvest_expeditions:
+        expedition_id = deep_get(expedition, 'ExpeditionID')
+        expeditions[expedition_id] = expedition
+        if expedition_id not in expedition_id_to_reward_id:
+            expedition_id_to_reward_id[expedition_id] = deep_get(expedition, 'RewardID')
     reward_id_to_item_ids = {
         deep_get(reward, 'RewardID'): [
             v for k, v in reward.items()
@@ -56,8 +59,9 @@ def get_assignment_entry_data():
         '稀薄以太': '光锥经验材料'
     }
     ret = dict()
-    for expedition_namehash, expedition_id in expedition_namehash_to_id.items():
-        reward_id = expedition_id_to_reward_id[expedition_id]
+    for expedition in resort(expeditions, harvest_expeditions).values():
+        expedition_namehash = deep_get(expedition, 'Name.Hash')
+        reward_id = expedition_id_to_reward_id[deep_get(expedition, 'ExpeditionID')]
         item_ids = reward_id_to_item_ids[reward_id]
         item_names = [item_id_to_namehash[x] for x in item_ids if x]
         if len(item_names) == 1:
@@ -67,6 +71,17 @@ def get_assignment_entry_data():
                     item_name_remap[item], lang='cn')[0]]
         ret[expedition_namehash] = item_names
     return ret
+
+
+class GenerateAssignmentKeyword(GenerateKeyword):
+    """Base generator preserving legacy assignment config variable names."""
+
+    def convert_name(self, text: str, keyword: dict) -> str:
+        name = super().convert_name(text, keyword=keyword)
+        # Preserve saved config keys after EN renamed Expedition 2001.
+        if name == 'Nameless_Place_Nameless_People':
+            return 'Nameless_Land_Nameless_People'
+        return name
 
 
 class GenerateAssignment(GenerateKeyword):
@@ -86,7 +101,7 @@ class GenerateAssignmentGroup(GenerateKeyword):
             yield dict(text_id=deep_get(group, 'Name.Hash'))
 
 
-class GenerateAssignmentEntry(GenerateKeyword):
+class GenerateAssignmentEntry(GenerateAssignmentKeyword):
     output_file = './tasks/assignment/keywords/entry.py'
 
     def iter_keywords(self) -> Iterable[dict]:
@@ -94,7 +109,7 @@ class GenerateAssignmentEntry(GenerateKeyword):
             yield dict(text_id=k)
 
 
-class GenerateAssignmentEntryDetailed(GenerateKeyword):
+class GenerateAssignmentEntryDetailed(GenerateAssignmentKeyword):
     output_file = './tasks/assignment/keywords/entry_detailed.py'
 
     def iter_keywords(self) -> Iterable[dict]:

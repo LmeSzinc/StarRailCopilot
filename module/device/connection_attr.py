@@ -8,6 +8,7 @@ from adbutils import AdbClient, AdbDevice
 from module.base.decorator import cached_property
 from module.config.config import AzurLaneConfig
 from module.device.method.utils import get_serial_pair
+from module.device.uiautomator2_patch import patch_uiautomator2
 from module.exception import RequestHumanTakeover
 from module.logger import logger
 
@@ -327,6 +328,10 @@ class ConnectionAttr:
 
     @cached_property
     def u2(self) -> u2.Device:
+        # Patch before creating the device, otherwise uiautomator2 2.16.17 crashes
+        # on the test APK which has no versionName (openatx/uiautomator2#1189).
+        patch_uiautomator2()
+
         if self.is_over_http:
             # Using uiautomator2_http
             device = u2.connect(self.serial)

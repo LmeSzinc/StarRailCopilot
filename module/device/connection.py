@@ -815,6 +815,11 @@ class Connection(ConnectionAttr):
                 logger.warning('No such device exists, please restart the emulator or set a correct serial')
                 raise EmulatorNotRunningError
 
+            # failed to connect to '127.0.0.1:5555': Connection refused
+            elif IS_MACINTOSH and 'Connection refused' in msg:
+                logger.warning('Emulator is not running')
+                raise EmulatorNotRunningError
+
         # Failed to connect
         logger.warning(f'Failed to connect {self.serial} after 3 trial, assume connected')
         self.detect_device()

@@ -6,6 +6,7 @@ from module.base.decorator import cached_property, del_cached_property
 from module.base.timer import Timer
 from module.device.platform.emulator_base import EmulatorInstanceBase
 from module.device.platform.platform_base import PlatformBase
+from module.exception import EmulatorNotRunningError
 from module.logger import logger
 
 # BlueStacks Air, the BlueStacks for macOS
@@ -93,6 +94,23 @@ class PlatformMac(PlatformBase):
             time.sleep(1)
         logger.info('Emulator stopped')
         return True
+
+    def adb_reconnect(self):
+        """
+        Emulator may be closed while Alas is running, such as waiting for the next task.
+        Start it when reconnecting, instead of failing.
+        """
+        try:
+            return super().adb_reconnect()
+        except EmulatorNotRunningError:
+            if self.emulator_instance is None:
+                raise
+            logger.warning('Emulator closed while running, start it')
+            if not self.emulator_start():
+                raise
+            # Connections to services inside the old emulator are dead
+            del_cached_property(self, 'u2')
+            return super().adb_reconnect()
 
     def emulator_restart(self):
         """

@@ -1,5 +1,6 @@
 from module.base.decorator import cached_property
 from module.base.timer import Timer
+from module.device.env import IS_MACINTOSH
 from module.logger import logger
 from module.ocr.ocr import Ocr
 from tasks.base.assets.assets_base_page import MAIN_GOTO_MENU
@@ -114,6 +115,15 @@ class RedemptionCode(UI):
                     break
 
             if interval.reached():
+                if IS_MACINTOSH:
+                    # set_clipboard reinstalls uiautomator apk, which crashes BlueStacks Air
+                    logger.info('input text')
+                    self.device.click(INPUT_CLICK)
+                    self.device.sleep(0.5)
+                    self.device.adb_shell(['input', 'text', code])
+                    self.device.adb_shell(['input', 'keyevent', '66'])
+                    interval.reset()
+                    continue
                 logger.info('set_clipboard')
                 d = self.device.u2
                 d.set_clipboard(code)

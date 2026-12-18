@@ -1,5 +1,6 @@
 import copy
 import os.path
+import time
 from datetime import datetime
 
 from module.base.decorator import cached_property, del_cached_property
@@ -8,6 +9,11 @@ from module.config.server import to_server
 from module.config.utils import read_file
 from module.logger import logger
 from tasks.base.ui import UI
+
+
+# Cache of codes fetched from HoYoLAB, to avoid requesting on every CodeManager
+# {'time': float, 'codes': dict}
+FETCH_CACHE = {}
 
 
 def nowtz():
@@ -44,6 +50,9 @@ class CodeManager:
         file = os.path.abspath('./dev_tools/exchange_code/codes.json')
         codes = read_file(file)
         codes = deep_get(codes, ['codes', path], {})
+        if path == 'OVERSEA':
+            for code, row in self._code_fetch().items():
+                codes.setdefault(code, row)
         now = nowtz()
 
         data = {}
@@ -66,6 +75,36 @@ class CodeManager:
 
             data[code] = {'expires_at': expires_at}
 
+        return data
+
+    @staticmethod
+    def _code_fetch():
+        """
+        Fetch codes of the latest livestream from HoYoLAB, at most once an hour
+
+        Returns:
+            dict[dict[str, str]]:
+                {
+                    "CODESTRING": { "expires_at": "2026-12-12T23:59:59+08:00"},
+                    ...
+                }
+        """
+        if FETCH_CACHE and time.time() - FETCH_CACHE['time'] < 3600:
+            return FETCH_CACHE['codes']
+
+        data = {}
+        try:
+            from dev_tools.exchange_code.code_global import GameRedeemCode
+            fetcher = GameRedeemCode()
+            codes = fetcher.get_redeem_codes()
+            if codes:
+                data = {code: {'expires_at': fetcher.expires_iso} for code in codes}
+        except Exception as e:
+            logger.warning(f'Failed to fetch redeem codes: {e}')
+        logger.info(f'Redeem codes fetched: {data}')
+
+        FETCH_CACHE['time'] = time.time()
+        FETCH_CACHE['codes'] = data
         return data
 
     @cached_property

@@ -1,5 +1,5 @@
 import re
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 import cv2
 import numpy as np
@@ -412,6 +412,8 @@ class DailyQuestUI(DungeonUI, RouteLoader):
         self.claimed_point_reward = False
         self.synthesized_material = False
 
+        got = False
+        future = False
         for _ in range(5):
             got = self.get_daily_rewards()
             if got:
@@ -444,7 +446,16 @@ class DailyQuestUI(DungeonUI, RouteLoader):
             if self.claimed_point_reward:
                 self.config.task_call('DataUpdate')
             # Delay self
-            self.config.task_delay(server_update=True)
+            # Daily activity relies on tasks in the future, check again 1h before server update
+            # in case they didn't make it
+            check = get_server_next_update(self.config.Scheduler_ServerUpdate) - timedelta(hours=1)
+            point = self.config.stored.DailyActivity.value
+            if future and not got and point < self.config.stored.DailyActivity.FIXED_TOTAL \
+                    and datetime.now() < check:
+                logger.info(f'Daily activity relies on future tasks, check again at {check}')
+                self.config.task_delay(target=check)
+            else:
+                self.config.task_delay(server_update=True)
 
 
 if __name__ == '__main__':

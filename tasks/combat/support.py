@@ -25,6 +25,11 @@ def get_position_in_original_image(position_in_croped_image, crop_area):
         position_in_croped_image[1] + crop_area[1]) if position_in_croped_image else None
 
 
+# Face area in 86x81 character template, (x, y) offset and width
+FACE_OFFSET = (22, 22)
+FACE_WIDTH = 44
+
+
 class SupportCharacter:
     _image_cache = {}
 
@@ -112,11 +117,14 @@ class SupportCharacter:
         area = COMBAT_SUPPORT_LIST_GRID.matched_button.area
 
         image = crop(self.screenshot, area, copy=False)
-        res = cv2.matchTemplate(template, image, cv2.TM_CCOEFF_NORMED)
+        # Match face only, corners have element, eidolon and replace icons that differ from template
+        face = template[FACE_OFFSET[1]:, FACE_OFFSET[0]:FACE_OFFSET[0] + FACE_WIDTH]
+        res = cv2.matchTemplate(face, image, cv2.TM_CCOEFF_NORMED)
         _, max_val, _, max_loc = cv2.minMaxLoc(res)
         if max_val < self.similarity:
             return None
 
+        max_loc = (max_loc[0] - FACE_OFFSET[0], max_loc[1] - FACE_OFFSET[1])
         max_loc = get_position_in_original_image(max_loc, area)
         character_width, character_height = image_size(template)
         return max_loc[0], max_loc[1], max_loc[0] + character_width, max_loc[1] + character_height
@@ -216,13 +224,16 @@ class CombatSupport(CombatState):
 
         # select support
         self._on_enter_support()
-        self._search_support_with_fallback(name, replace=replace)
+        selected = self._search_support_with_fallback(name, replace=replace)
 
         # COMBAT_SUPPORT_LIST -> COMBAT_PREPARE
         for _ in self.loop():
             if self.match_template_luma(dismiss_button):
                 logger.info('Combat support ended')
                 return True
+            if not selected and self.appear(support_button):
+                logger.info('Combat support ended without support')
+                return False
             if self.is_combat_executing():
                 # Entered combat unexpectedly, probably double-clicked COMBAT_SUPPORT_ADD
                 logger.warning('support_set ended at is_combat_executing')
@@ -360,11 +371,10 @@ class CombatSupport(CombatState):
             selected = self._search_support(name, replace=replace)
             if selected:
                 return selected
-            # Support not found, fallback to first character
-            scroll = self._support_scroll()
-            scroll.set_top(main=self)
-            self._select_first(replace=replace)
-            return True
+            # Support not found, keep the team unchanged instead of using the first character,
+            # which might be a duplicate of a character in team
+            logger.info(f'Support {name} not found, continue without support')
+            return False
 
     @cached_property
     def _dict_character_slot(self):

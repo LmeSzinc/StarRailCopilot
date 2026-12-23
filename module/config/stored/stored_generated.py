@@ -15,6 +15,7 @@ from module.config.stored.classes import (
     StoredCounter,
     StoredDaily,
     StoredDailyActivity,
+    StoredDivergentUniverse,
     StoredDungeonDouble,
     StoredEchoOfWar,
     StoredExpiredAt0400,
@@ -141,3 +142,4 @@ class StoredGenerated:
     CloudRemainFree = StoredInt("DataUpdate.CloudStorage.CloudRemainFree")
     SimulatedUniverseFarm = StoredSimulatedUniverseElite("Rogue.RogueWorld.SimulatedUniverseFarm")
     SimulatedUniverse = StoredSimulatedUniverse("Rogue.RogueStorage.SimulatedUniverse")
+    DivergentUniverse = StoredDivergentUniverse("DivergentUniverse.DivergentStorage.DivergentUniverse")

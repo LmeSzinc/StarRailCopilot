@@ -35,7 +35,7 @@ class GameRedeemCode:
         url = "https://bbs-api-os.hoyolab.com/community/post/wapi/getNewsList?gids=6&page_size=15&type=3"
         try:
             session = self.new_session()
-            response = session.get(url)
+            response = session.get(url, timeout=10)
             response.raise_for_status()  # 添加HTTP状态码检查
             data = response.json()
 
@@ -45,7 +45,8 @@ class GameRedeemCode:
 
             for post in deep_get(data, 'data.list', []):
                 content = deep_get(post, 'post.multi_language_info.lang_subject.zh-cn', '')
-                if "前瞻" in content:
+                # "4.8前瞻特别节目情报总结", not "角色前瞻 | 艾莲"
+                if "特别节目" in content and "总结" in content:
                     self.post_id = deep_get(post, 'post.post_id')
                     return True
             return False
@@ -64,7 +65,7 @@ class GameRedeemCode:
         url = f"https://bbs-api-os.hoyolab.com/community/post/wapi/getPostFull?post_id={self.post_id}"
         try:
             session = self.new_session()
-            response = session.get(url, headers=self.headers)
+            response = session.get(url, headers=self.headers, timeout=10)
             response.raise_for_status()
             data = response.json()
 

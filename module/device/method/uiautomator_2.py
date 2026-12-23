@@ -420,6 +420,19 @@ class Uiautomator2(Connection):
         """
         width, height = self.resolution_uiautomator2()
         logger.attr('Screen_size', f'{width}x{height}')
+        if width == 0 and height == 0 and hasattr(self, 'emulator_restart'):
+            # BlueStacks Air reports 0x0 for a while after startup, or forever when it's in a broken state
+            for _ in range(10):
+                time.sleep(2)
+                width, height = self.resolution_uiautomator2()
+                if width or height:
+                    logger.attr('Screen_size', f'{width}x{height}')
+                    break
+            else:
+                logger.warning('Screen size is 0x0, emulator is broken, restart it')
+                if self.emulator_restart():
+                    width, height = self.resolution_uiautomator2()
+                    logger.attr('Screen_size', f'{width}x{height}')
         if width == 1280 and height == 720:
             return (width, height)
         if width == 720 and height == 1280:

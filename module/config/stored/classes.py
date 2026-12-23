@@ -219,6 +219,10 @@ class StoredSimulatedUniverse(StoredCounter, StoredExpiredAtMonday0400):
     pass
 
 
+class StoredDivergentUniverse(StoredCounter, StoredExpiredAtMonday0400):
+    pass
+
+
 class StoredRelic(StoredCounter):
     FIXED_TOTAL = 3000
 

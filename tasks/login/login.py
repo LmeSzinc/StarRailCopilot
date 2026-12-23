@@ -1,6 +1,11 @@
+import re
+
+from module.base.button import Button, ButtonWrapper, ClickButton
 from module.base.timer import Timer
+from module.base.utils import area_pad
 from module.exception import GameNotRunningError
 from module.logger import logger
+from module.ocr.ocr import Ocr
 from tasks.base.assets.assets_base_page import CHARACTER_CHECK, CLOSE
 from tasks.base.page import page_main
 from tasks.combat.assets.assets_combat_interact import MAP_LOADING
@@ -11,8 +16,18 @@ from tasks.login.cloud import LoginAndroidCloud
 from tasks.login.uid import UIDHandler
 from tasks.rogue.blessing.ui import RogueUI
 
+STORE_PACKAGE = 'com.android.vending'
+# Google Play button that updates the app, in different system languages
+STORE_UPDATE = ['Update', '更新', 'アップデート', 'Actualizar']
+OCR_STORE = ButtonWrapper(
+    name='OCR_STORE',
+    share=Button(file='', area=(0, 0, 1280, 720), search=(0, 0, 1280, 720), color=(0, 0, 0), button=(0, 0, 1280, 720)),
+)
+
 
 class Login(LoginAndroidCloud, RogueUI, AgreementHandler, UIDHandler):
+    _login_du_run = False
+
     def _handle_app_login(self):
         """
         Pages:
@@ -32,6 +47,8 @@ class Login(LoginAndroidCloud, RogueUI, AgreementHandler, UIDHandler):
         start_timeout = Timer(30).start()
         login_success = False
         first_map_loading = True
+        du_timer = Timer(3).start()
+        self._login_du_run = False
         self.device.stuck_record_clear()
 
         while 1:
@@ -39,6 +56,9 @@ class Login(LoginAndroidCloud, RogueUI, AgreementHandler, UIDHandler):
             if app_timer.reached():
                 if self.device.app_is_running():
                     start_success = True
+                elif self.handle_store_update():
+                    start_timeout.reset()
+                    startup_timer.reset()
                 else:
                     if start_success:
                         logger.error('Game died during launch')
@@ -62,7 +82,14 @@ class Login(LoginAndroidCloud, RogueUI, AgreementHandler, UIDHandler):
             if startup_timer.reached():
                 if self.ui_page_appear(page_main):
                     logger.info('Login to main confirm')
+                    self._login_du_run = self.is_in_du_run()
                     break
+                # Game resumes a Divergent Universe run in progress
+                if du_timer.reached():
+                    du_timer.reset()
+                    if self.is_in_du_run():
+                        self._login_du_run = True
+                        break
 
             # Watch resource downloading and loading
             if self.appear(LOGIN_LOADING, interval=5):
@@ -107,6 +134,75 @@ class Login(LoginAndroidCloud, RogueUI, AgreementHandler, UIDHandler):
             if self.handle_blessing():
                 continue
 
+        return True
+
+    def is_in_du_run(self) -> bool:
+        """
+        Returns:
+            bool: If in a page or map of a Divergent Universe run in progress
+        """
+        from tasks.divergent.ui import DivergentUI
+        from tasks.divergent.assets.assets_divergent_ui import DU_MAP_EXIT
+        if self.match_template_luma(DU_MAP_EXIT) or DivergentUI.is_in_du_page(self):
+            logger.info('Login to Divergent Universe run in progress')
+            return True
+        return False
+
+    def finish_du_run(self):
+        """
+        Pages:
+            in: Divergent Universe run in progress
+            out: page_main
+        """
+        from tasks.divergent.divergent import DivergentUniverse
+        du = DivergentUniverse(config=self.config, device=self.device)
+        du.du_run()
+        du.du_exit_main()
+
+    def _game_version(self) -> str:
+        output = self.device.adb_shell(['dumpsys', 'package', self.device.package])
+        res = re.search(r'versionName=(\S+)', output)
+        return res.group(1) if res else ''
+
+    def handle_store_update(self) -> bool:
+        """
+        Game popup "游戏已有新版本" redirects to Google Play when game client is outdated.
+        Click update in Google Play, wait until installed, then start game again.
+
+        Returns:
+            bool: If game client updated
+        """
+        if self.device.app_current() != STORE_PACKAGE:
+            return False
+        logger.hr('Game client update')
+        version = self._game_version()
+        logger.info(f'Game client version: {version}')
+        timeout = Timer(900).start()
+        click_timer = Timer(10)
+        while 1:
+            if timeout.reached():
+                logger.error('Game client update timeout')
+                raise GameNotRunningError('Game client update timeout')
+            current = self._game_version()
+            if current != version:
+                logger.info(f'Game client updated: {version} -> {current}')
+                break
+            # Waiting in store is expected
+            self.device.stuck_record_clear()
+            if click_timer.reached():
+                # UI hierarchy dump crashes BlueStacks Air on mac, find the button by OCR
+                self.device.screenshot()
+                for result in Ocr(OCR_STORE).detect_and_ocr(self.device.image):
+                    if result.ocr_text.strip() in STORE_UPDATE:
+                        logger.info(f'Store update: {result.ocr_text}')
+                        self.device.click(ClickButton(area_pad(result.box, pad=-2), name='STORE_UPDATE'))
+                        click_timer.reset()
+                        break
+            self.device.sleep(5)
+
+        self.device.stuck_record_clear()
+        self.device.click_record_clear()
+        self.device.app_start()
         return True
 
     def handle_account_confirm(self):
@@ -176,6 +272,9 @@ class Login(LoginAndroidCloud, RogueUI, AgreementHandler, UIDHandler):
         finally:
             self.device.screenshot_interval_set()
             self.device.stuck_timer = Timer(60, count=60).start()
+        if self._login_du_run:
+            self._login_du_run = False
+            self.finish_du_run()
 
     def app_stop(self):
         logger.hr('App stop')

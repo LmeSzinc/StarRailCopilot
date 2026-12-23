@@ -158,7 +158,7 @@ class Combat(CombatInteract, CombatPrepare, CombatSupport, CombatTeam, CombatSki
                 raise RequestHumanTakeover
 
             # Click
-            if support_character and self.appear(COMBAT_TEAM_SUPPORT, interval=2):
+            if support_character and not support_set and self.appear(COMBAT_TEAM_SUPPORT, interval=2):
                 self.team_set(team)
                 self.support_set(support_character, replace=replace)
                 self.interval_reset(COMBAT_TEAM_SUPPORT)

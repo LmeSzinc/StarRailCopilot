@@ -112,6 +112,8 @@ class DivergentUI(UI):
             domain = text.rsplit('-', 1)[-1]
             # Remove the arrow after domain name
             domain = re.sub(r'[^一-鿿]', '', domain)
+            # Domain names have 2 characters, OCR may add a stray "一" from the arrow
+            domain = domain[:2]
         return floor, domain
 
     def du_interact(self) -> str:

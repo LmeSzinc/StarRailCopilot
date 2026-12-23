@@ -17,6 +17,8 @@ STATION_PRIORITY = [
 MASK_PRIORITY = ['战车面具', '斗士面具', '囧面具']
 # Default card to click if no text detected, first card of 3-card choices
 DEFAULT_CARD = ClickButton((250, 270, 350, 330), name='DU_CARD_1')
+# Current mask card at bottom-left of the mask page that has "选择一张面具" at right, below OCR_DU_CHOICE
+MASK_CARD = ClickButton((110, 590, 390, 640), name='DU_MASK_CARD')
 # Area that names of cards are in
 CARD_NAME_AREA = (100, 280, 1280, 460)
 
@@ -26,10 +28,13 @@ class DivergentChoice(DivergentUI):
     _du_choice_timer = Timer(1, count=2)
     # Consecutive choices confirmed, blessings can be chosen many times in a row
     _du_choice_count = 0
+    # Clicks on the mask page that has "选择一张面具" at right
+    _du_mask_prompt = 0
 
     def du_choice_reset(self):
         self._du_choice_selected = False
         self._du_choice_count = 0
+        self._du_mask_prompt = 0
 
     def _du_choice_target(self, title: str):
         """
@@ -67,6 +72,17 @@ class DivergentChoice(DivergentUI):
             result = masks[0]
             logger.info(f'DU choice mask: {result.ocr_text} from {[r.ocr_text for r in masks]}')
             return ClickButton(area_pad(result.box, pad=-2), name=f'MASK_{result.ocr_text}')
+
+        # Mask page with the current mask at bottom-left and "选择一张面具" at right.
+        # Not yet known which one responds, so click them in turn.
+        prompt = [r for r in results if '选择' in r.ocr_text and '面具' in r.ocr_text]
+        if prompt:
+            self._du_mask_prompt += 1
+            if self._du_mask_prompt % 2:
+                logger.info('DU choice mask prompt')
+                return ClickButton(area_pad(prompt[0].box, pad=-2), name='DU_MASK_PROMPT')
+            logger.info('DU choice mask card')
+            return MASK_CARD
 
         # First card, the leftmost text among card names.
         # Number of cards varies from 2 to 3, so cards are not at fixed positions.

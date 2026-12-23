@@ -131,6 +131,10 @@ class DivergentUniverse(DivergentDomain, DivergentChoice, DivergentEntry):
             self.config.task_delay(server_update=True)
             return
 
+        self.device.screenshot()
+        if self.is_in_du_map() or self.is_in_du_page():
+            logger.info('DU run in progress')
+            self.du_run()
         self.du_goto_main()
         point = self.du_get_weekly_point()
         total = self.config.stored.DivergentUniverse.total

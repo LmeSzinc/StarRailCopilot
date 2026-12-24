@@ -58,6 +58,10 @@
       "name": "Ecos de la guerra",
       "help": ""
     },
+    "Abyss": {
+      "name": "En busca de fortuna",
+      "help": ""
+    },
     "Rogue": {
       "name": "Universo Simulado",
       "help": ""
@@ -1381,6 +1385,143 @@
       "7": "7",
       "8": "8",
       "9": "9"
+    }
+  },
+  "Abyss": {
+    "_info": {
+      "name": "Ajustes de En busca de fortuna",
+      "help": "Intenta superar los desafíos una vez por semana, omite los modos con todas las estrellas y reclama las recompensas de estrellas al terminar"
+    },
+    "MemoryOfChaos": {
+      "name": "Desafiar: Evocación caótica",
+      "help": ""
+    },
+    "PureFiction": {
+      "name": "Desafiar: Pura ficción",
+      "help": ""
+    },
+    "ApocalypticShadow": {
+      "name": "Desafiar: Espejismo apocalíptico",
+      "help": ""
+    },
+    "AnomalyArbitration": {
+      "name": "Desafiar: Arbitraje atípico",
+      "help": "Solo se desafían las etapas de caballero sin superar y la etapa del rey en dificultad normal, sin cambiar los equipos de las etapas de caballero ya superadas"
+    },
+    "MaxMinutes": {
+      "name": "Límite de tiempo de ejecución (minutos)",
+      "help": "Detiene el desafío al agotarse el tiempo. Si aún hay combate, reinicia el juego"
+    },
+    "MaxRetry": {
+      "name": "Máximo de intentos por etapa",
+      "help": "Al alcanzar el límite, se omite el modo el resto de la semana salvo que cambien las estrellas"
+    },
+    "Exhausted": {
+      "name": "Historial de intentos",
+      "help": ""
+    }
+  },
+  "AbyssTeam": {
+    "_info": {
+      "name": "Ajustes de equipo",
+      "help": "Usa los equipos predefinidos del juego. Los equipos no pueden compartir personajes"
+    },
+    "Team1Preset": {
+      "name": "Equipo 1",
+      "help": "",
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9",
+      "10": "10",
+      "11": "11",
+      "12": "12"
+    },
+    "Team2Preset": {
+      "name": "Equipo 2",
+      "help": "",
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9",
+      "10": "10",
+      "11": "11",
+      "12": "12"
+    },
+    "Team3Preset": {
+      "name": "Equipo 3",
+      "help": "Se usa en el Modo Despertar estelar y en las etapas de caballero de Arbitraje atípico. Selecciona «No usar» para omitir el Modo Despertar estelar",
+      "0": "No usar",
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9",
+      "10": "10",
+      "11": "11",
+      "12": "12"
+    },
+    "KingPreset": {
+      "name": "Equipo del rey",
+      "help": "Se usa en la etapa del rey de Arbitraje atípico y puede compartir personajes con otros equipos",
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9",
+      "10": "10",
+      "11": "11",
+      "12": "12"
+    }
+  },
+  "AbyssAssist": {
+    "_info": {
+      "name": "Completar la etapa actual",
+      "help": ""
+    },
+    "Start": {
+      "name": "Completar automáticamente la etapa actual",
+      "help": "Elige los equipos, entra en la etapa y pulsa Iniciar para enfrentarte a todos los jefes de la etapa seguidos"
+    }
+  },
+  "AbyssStorage": {
+    "_info": {
+      "name": "En busca de fortuna",
+      "help": ""
+    },
+    "MemoryOfChaos": {
+      "name": "Evocación caótica",
+      "help": "Estrellas del Modo normal, estrella prisma del Modo Despertar estelar"
+    },
+    "PureFiction": {
+      "name": "Pura ficción",
+      "help": "Estrellas del Modo normal, estrella prisma del Modo Despertar estelar"
+    },
+    "ApocalypticShadow": {
+      "name": "Espejismo apocalíptico",
+      "help": "Estrellas del Modo normal, estrella prisma del Modo Despertar estelar"
+    },
+    "AnomalyArbitration": {
+      "name": "Arbitraje atípico",
+      "help": "Estrellas de las etapas de caballero, estrellas de la etapa del rey"
     }
   },
   "DailyStorage": {

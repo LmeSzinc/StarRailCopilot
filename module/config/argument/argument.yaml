@@ -247,6 +247,52 @@ Weekly:
     value: 1
     option: [ 1, 2, 3, 4, 5, 6, 7, 8, 9 ]
 
+Abyss:
+  MemoryOfChaos: true
+  PureFiction: true
+  ApocalypticShadow: true
+  AnomalyArbitration: false
+  MaxMinutes: 120
+  MaxRetry: 2
+  WeeklyRecord:
+    display: hide
+    type: dict
+    value: {}
+
+AbyssTeam:
+  RotateTeams: false
+  Team1Preset:
+    value: 1
+    option: [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 ]
+  Team2Preset:
+    value: 2
+    option: [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 ]
+  Team3Preset:
+    value: 3
+    option: [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 ]
+  KingPreset:
+    value: 1
+    option: [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 ]
+
+AbyssAssist:
+  Start:
+    type: run
+    value: AbyssAssist
+
+AbyssStorage:
+  MemoryOfChaos:
+    stored: StoredAbyssStars
+    display: display
+  PureFiction:
+    stored: StoredAbyssStars
+    display: display
+  ApocalypticShadow:
+    stored: StoredAbyssStars
+    display: display
+  AnomalyArbitration:
+    stored: StoredAbyssStars
+    display: display
+
 DailyStorage:
   DailyActivity:
     stored: StoredDailyActivity

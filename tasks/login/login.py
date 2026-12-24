@@ -1,6 +1,7 @@
 from module.base.timer import Timer
 from module.exception import GameNotRunningError
 from module.logger import logger
+from tasks.abyss.recovery import AbyssRecoveryHandler
 from tasks.base.assets.assets_base_page import CHARACTER_CHECK, CLOSE
 from tasks.base.page import page_main
 from tasks.combat.assets.assets_combat_interact import MAP_LOADING
@@ -12,7 +13,7 @@ from tasks.login.uid import UIDHandler
 from tasks.rogue.blessing.ui import RogueUI
 
 
-class Login(LoginAndroidCloud, RogueUI, AgreementHandler, UIDHandler):
+class Login(LoginAndroidCloud, RogueUI, AgreementHandler, UIDHandler, AbyssRecoveryHandler):
     def _handle_app_login(self):
         """
         Pages:
@@ -60,6 +61,8 @@ class Login(LoginAndroidCloud, RogueUI, AgreementHandler, UIDHandler):
             # Game client requires at least 5s to start
             # The first few frames might be captured before app_stop(), ignore them
             if startup_timer.reached():
+                if self.handle_abyss_resume():
+                    continue
                 if self.ui_page_appear(page_main):
                     logger.info('Login to main confirm')
                     break

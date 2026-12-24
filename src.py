@@ -60,6 +60,27 @@ class StarRailCopilot(AzurLaneAutoScript):
         from tasks.freebies.freebies import Freebies
         Freebies(config=self.config, device=self.device).run()
 
+    def abyss(self):
+        """Run the weekly Treasures Lightward task."""
+        from tasks.abyss.abyss import Abyss
+        Abyss(config=self.config, device=self.device).run()
+
+    def abyss_assist(self):
+        """Finish the current stage once without changing the task schedule."""
+        from module.exception import (
+            GameBugError, GameNotRunningError, GameStuckError, GameTooManyClickError, HandledError,
+        )
+        from tasks.abyss.assist import AbyssAssist
+
+        # A one-shot action must not queue Restart for the scheduled tasks.
+        try:
+            AbyssAssist(config=self.config, device=self.device, task='Abyss').run()
+        except GameNotRunningError as error:
+            raise HandledError(str(error)) from error
+        except (GameStuckError, GameTooManyClickError, GameBugError) as error:
+            self.save_error_log()
+            raise HandledError(str(error)) from error
+
     def rogue(self):
         from tasks.rogue.rogue import Rogue
         Rogue(config=self.config, device=self.device).run()

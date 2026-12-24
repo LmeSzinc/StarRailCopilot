@@ -2363,6 +2363,171 @@
       }
     }
   },
+  "Abyss": {
+    "Scheduler": {
+      "Enable": {
+        "type": "checkbox",
+        "value": false,
+        "option": [
+          true,
+          false
+        ]
+      },
+      "NextRun": {
+        "type": "datetime",
+        "value": "2020-01-01 00:00:00",
+        "validate": "datetime"
+      },
+      "Command": {
+        "type": "input",
+        "value": "Abyss",
+        "display": "hide"
+      },
+      "ServerUpdate": {
+        "type": "input",
+        "value": "04:00",
+        "display": "hide"
+      }
+    },
+    "Abyss": {
+      "MemoryOfChaos": {
+        "type": "checkbox",
+        "value": true
+      },
+      "PureFiction": {
+        "type": "checkbox",
+        "value": true
+      },
+      "ApocalypticShadow": {
+        "type": "checkbox",
+        "value": true
+      },
+      "AnomalyArbitration": {
+        "type": "checkbox",
+        "value": false
+      },
+      "MaxMinutes": {
+        "type": "input",
+        "value": 120
+      },
+      "MaxRetry": {
+        "type": "input",
+        "value": 2
+      },
+      "Exhausted": {
+        "type": "dict",
+        "value": {},
+        "display": "hide"
+      }
+    },
+    "AbyssTeam": {
+      "Team1Preset": {
+        "type": "select",
+        "value": 1,
+        "option": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "Team2Preset": {
+        "type": "select",
+        "value": 2,
+        "option": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "Team3Preset": {
+        "type": "select",
+        "value": 3,
+        "option": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "KingPreset": {
+        "type": "select",
+        "value": 1,
+        "option": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    },
+    "AbyssStorage": {
+      "MemoryOfChaos": {
+        "type": "stored",
+        "value": {},
+        "display": "display",
+        "stored": "StoredAbyssStars"
+      },
+      "PureFiction": {
+        "type": "stored",
+        "value": {},
+        "display": "display",
+        "stored": "StoredAbyssStars"
+      },
+      "ApocalypticShadow": {
+        "type": "stored",
+        "value": {},
+        "display": "display",
+        "stored": "StoredAbyssStars"
+      },
+      "AnomalyArbitration": {
+        "type": "stored",
+        "value": {},
+        "display": "display",
+        "stored": "StoredAbyssStars"
+      }
+    },
+    "AbyssAssist": {
+      "Start": {
+        "type": "run",
+        "value": "AbyssAssist"
+      }
+    }
+  },
   "Rogue": {
     "Scheduler": {
       "Enable": {

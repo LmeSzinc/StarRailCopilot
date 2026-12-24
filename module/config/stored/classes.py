@@ -180,6 +180,10 @@ class StoredCounter(StoredBase):
         return stored
 
 
+class StoredAbyssStars(StoredBase):
+    value = ''
+
+
 class StoredDailyActivity(StoredCounter, StoredExpiredAt0400):
     FIXED_TOTAL = 500
 

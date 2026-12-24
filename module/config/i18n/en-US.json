@@ -58,6 +58,10 @@
       "name": "Echo of War",
       "help": ""
     },
+    "Abyss": {
+      "name": "Treasures Lightward",
+      "help": ""
+    },
     "Rogue": {
       "name": "Simulated Universe",
       "help": ""
@@ -1381,6 +1385,143 @@
       "7": "7",
       "8": "8",
       "9": "9"
+    }
+  },
+  "Abyss": {
+    "_info": {
+      "name": "Treasures Lightward Settings",
+      "help": "Attempt the challenges once a week, skip modes that already have full stars, and claim star rewards afterwards"
+    },
+    "MemoryOfChaos": {
+      "name": "Challenge Memory of Chaos",
+      "help": ""
+    },
+    "PureFiction": {
+      "name": "Challenge Pure Fiction",
+      "help": ""
+    },
+    "ApocalypticShadow": {
+      "name": "Challenge Apocalyptic Shadow",
+      "help": ""
+    },
+    "AnomalyArbitration": {
+      "name": "Challenge Anomaly Arbitration",
+      "help": "Only uncleared knight stages and the king stage on normal difficulty are challenged, teams of cleared knight stages are never changed"
+    },
+    "MaxMinutes": {
+      "name": "Run Time Limit (Minutes)",
+      "help": "Stop at the time limit. If combat is still in progress, restart the game"
+    },
+    "MaxRetry": {
+      "name": "Max Attempts per Stage",
+      "help": "After reaching the limit, skip this mode for the rest of the week unless its stars change"
+    },
+    "Exhausted": {
+      "name": "Attempt history",
+      "help": ""
+    }
+  },
+  "AbyssTeam": {
+    "_info": {
+      "name": "Team Settings",
+      "help": "Use in-game team presets. Teams must not share characters"
+    },
+    "Team1Preset": {
+      "name": "Team 1",
+      "help": "",
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9",
+      "10": "10",
+      "11": "11",
+      "12": "12"
+    },
+    "Team2Preset": {
+      "name": "Team 2",
+      "help": "",
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9",
+      "10": "10",
+      "11": "11",
+      "12": "12"
+    },
+    "Team3Preset": {
+      "name": "Team 3",
+      "help": "Used by Starward Mode and the knight stages of Anomaly Arbitration, select \"Not used\" to skip Starward Mode",
+      "0": "Not used",
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9",
+      "10": "10",
+      "11": "11",
+      "12": "12"
+    },
+    "KingPreset": {
+      "name": "King Team",
+      "help": "Used by the king stage of Anomaly Arbitration, may share characters with other teams",
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9",
+      "10": "10",
+      "11": "11",
+      "12": "12"
+    }
+  },
+  "AbyssAssist": {
+    "_info": {
+      "name": "Finish Current Stage",
+      "help": ""
+    },
+    "Start": {
+      "name": "Auto Finish Current Stage",
+      "help": "Choose your teams, enter the stage and click Start to challenge every boss in the stage in a row"
+    }
+  },
+  "AbyssStorage": {
+    "_info": {
+      "name": "Treasures Lightward",
+      "help": ""
+    },
+    "MemoryOfChaos": {
+      "name": "Memory of Chaos",
+      "help": "Regular Mode stars, Starward Mode Prismatic Star"
+    },
+    "PureFiction": {
+      "name": "Pure Fiction",
+      "help": "Regular Mode stars, Starward Mode Prismatic Star"
+    },
+    "ApocalypticShadow": {
+      "name": "Apocalyptic Shadow",
+      "help": "Regular Mode stars, Starward Mode Prismatic Star"
+    },
+    "AnomalyArbitration": {
+      "name": "Anomaly Arbitration",
+      "help": "Knight stage stars, king stage stars"
     }
   },
   "DailyStorage": {

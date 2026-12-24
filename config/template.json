@@ -291,6 +291,38 @@
       "Replace": 4
     }
   },
+  "Abyss": {
+    "Scheduler": {
+      "Enable": false,
+      "NextRun": "2020-01-01 00:00:00",
+      "Command": "Abyss",
+      "ServerUpdate": "04:00"
+    },
+    "Abyss": {
+      "MemoryOfChaos": true,
+      "PureFiction": true,
+      "ApocalypticShadow": true,
+      "AnomalyArbitration": false,
+      "MaxMinutes": 120,
+      "MaxRetry": 2,
+      "Exhausted": {}
+    },
+    "AbyssTeam": {
+      "Team1Preset": 1,
+      "Team2Preset": 2,
+      "Team3Preset": 3,
+      "KingPreset": 1
+    },
+    "AbyssStorage": {
+      "MemoryOfChaos": {},
+      "PureFiction": {},
+      "ApocalypticShadow": {},
+      "AnomalyArbitration": {}
+    },
+    "AbyssAssist": {
+      "Start": "AbyssAssist"
+    }
+  },
   "Rogue": {
     "Scheduler": {
       "Enable": false,

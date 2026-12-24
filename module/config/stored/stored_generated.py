@@ -1,4 +1,5 @@
 from module.config.stored.classes import (
+    StoredAbyssStars,
     StoredAssignment,
     StoredBase,
     StoredBattlePassLevel,
@@ -139,5 +140,9 @@ class StoredGenerated:
     CloudRemainSeasonPass = StoredInt("DataUpdate.CloudStorage.CloudRemainSeasonPass")
     CloudRemainPaid = StoredInt("DataUpdate.CloudStorage.CloudRemainPaid")
     CloudRemainFree = StoredInt("DataUpdate.CloudStorage.CloudRemainFree")
+    MemoryOfChaos = StoredAbyssStars("Abyss.AbyssStorage.MemoryOfChaos")
+    PureFiction = StoredAbyssStars("Abyss.AbyssStorage.PureFiction")
+    ApocalypticShadow = StoredAbyssStars("Abyss.AbyssStorage.ApocalypticShadow")
+    AnomalyArbitration = StoredAbyssStars("Abyss.AbyssStorage.AnomalyArbitration")
     SimulatedUniverseFarm = StoredSimulatedUniverseElite("Rogue.RogueWorld.SimulatedUniverseFarm")
     SimulatedUniverse = StoredSimulatedUniverse("Rogue.RogueStorage.SimulatedUniverse")

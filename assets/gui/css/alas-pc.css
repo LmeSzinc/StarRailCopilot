@@ -3,6 +3,10 @@
     grid-template-columns: 1fr 13rem;
 }
 
+[id^="pywebio-scope-arg_container-run-"] {
+    grid-template-columns: 1fr auto;
+}
+
 [id^="pywebio-scope-arg_container-storage-"] {
     grid-auto-flow: column;
     grid-template-columns: 1fr auto;

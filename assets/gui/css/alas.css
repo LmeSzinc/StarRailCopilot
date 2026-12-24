@@ -540,6 +540,7 @@ pre.rich-traceback-code {
 }
 
 [id^="pywebio-scope-arg_container-checkbox-"],
+[id^="pywebio-scope-arg_container-run-"],
 [id^="pywebio-scope-arg_container-storage-"] {
     display: grid;
     margin: .375rem 0;

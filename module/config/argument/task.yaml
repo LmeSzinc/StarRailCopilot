@@ -62,6 +62,12 @@ Weekly:
       - Scheduler
       - Weekly
       - DungeonSupport
+    Abyss:
+      - Scheduler
+      - Abyss
+      - AbyssTeam
+      - AbyssStorage
+      - AbyssAssist
     Rogue:
       - Scheduler
       - RogueWorld

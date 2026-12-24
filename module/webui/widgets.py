@@ -259,6 +259,12 @@ class BinarySwitchButton(Switch):
         }
         super().__init__(status=status, get_state=get_state, name=scope)
 
+    def initial_button(self) -> Output:
+        """Embed the first state before the background handler starts polling."""
+        state = next(self._generator)
+        label, onclick, color = self.status[state]["args"]
+        return put_scope(self.scope, [put_button(label=label, onclick=onclick, color=color)])
+
     def update_button(self, label, onclick, color):
         clear(self.scope)
         put_button(label=label, onclick=onclick, color=color, scope=self.scope)
@@ -577,6 +583,34 @@ def put_arg_storage(kwargs: T_Output_Kwargs) -> Optional[Output]:
     )
 
 
+def put_arg_run(kwargs: T_Output_Kwargs) -> Output:
+    """Start or stop a one-shot task from the current settings page.
+
+    Args:
+        kwargs: Widget configuration containing ``name`` and runnable task ``value``.
+
+    Returns:
+        Output: PyWebIO scope containing the setting header and toggle button.
+    """
+    name: str = kwargs["name"]
+    func: str = kwargs["value"]
+    alasgui: "AlasGUI" = local.gui
+    scope = f"arg_run_btn-{name}"
+    switch = BinarySwitchButton(
+        label_on=t("Gui.Button.Stop"),
+        label_off=t("Gui.Button.Start"),
+        onclick_on=alasgui.alas.stop,
+        onclick_off=lambda: alasgui.alas.start(func),
+        get_state=lambda: alasgui.alas.alive,
+        color_on="off",
+        color_off="on",
+        scope=scope,
+    )
+    button = switch.initial_button()
+    alasgui.task_handler.add(switch.g(), 1, True)
+    return put_scope(f"arg_container-run-{name}", [get_title_help(kwargs), button])
+
+
 _widget_type_to_func: Dict[str, Callable] = {
     "input": put_arg_input,
     "lock": put_arg_input,
@@ -585,6 +619,7 @@ _widget_type_to_func: Dict[str, Callable] = {
     "textarea": put_arg_textarea,
     "checkbox": put_arg_checkbox,
     "storage": put_arg_storage,
+    "run": put_arg_run,
     "state": put_arg_state,
     "stored": put_arg_stored,
     "planner": put_arg_planner,

@@ -113,3 +113,23 @@ TAB_TRAILBLAZE_EXPERIENCE_CLICK = ButtonWrapper(
         button=(530, 95, 548, 133),
     ),
 )
+TAB_TREASURES_LIGHTWARD_CHECK = ButtonWrapper(
+    name='TAB_TREASURES_LIGHTWARD_CHECK',
+    share=Button(
+        file='./assets/share/dungeon/tab/TAB_TREASURES_LIGHTWARD_CHECK.png',
+        area=(438, 96, 480, 132),
+        search=(418, 76, 500, 152),
+        color=(124, 124, 124),
+        button=(438, 96, 480, 132),
+    ),
+)
+TAB_TREASURES_LIGHTWARD_CLICK = ButtonWrapper(
+    name='TAB_TREASURES_LIGHTWARD_CLICK',
+    share=Button(
+        file='./assets/share/dungeon/tab/TAB_TREASURES_LIGHTWARD_CLICK.png',
+        area=(438, 96, 480, 132),
+        search=(418, 76, 500, 152),
+        color=(103, 100, 101),
+        button=(438, 96, 480, 132),
+    ),
+)

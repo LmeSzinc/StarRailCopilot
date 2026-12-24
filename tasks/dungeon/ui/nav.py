@@ -145,6 +145,11 @@ class DungeonUINav(UI):
             check_button=TAB_TRAILBLAZE_EXPERIENCE_CHECK,
             click_button=TAB_TRAILBLAZE_EXPERIENCE_CLICK
         )
+        tab.add_state(
+            KEYWORDS_DUNGEON_TAB.Treasures_Lightward,
+            check_button=TAB_TREASURES_LIGHTWARD_CHECK,
+            click_button=TAB_TREASURES_LIGHTWARD_CLICK
+        )
         return tab
 
     @cached_property
@@ -199,6 +204,21 @@ class DungeonUINav(UI):
             KEYWORDS_DUNGEON_NAV.Simulated_Universe,
             check_button=SIMULATED_UNIVERSE_CHECK,
             click_button=SIMULATED_UNIVERSE_CLICK
+        )
+        nav.add_state(
+            KEYWORDS_DUNGEON_NAV.Forgotten_Hall,
+            check_button=FORGOTTEN_HALL_NAV_CHECK,
+            click_button=FORGOTTEN_HALL_NAV_CLICK
+        )
+        nav.add_state(
+            KEYWORDS_DUNGEON_NAV.Pure_Fiction,
+            check_button=PURE_FICTION_NAV_CHECK,
+            click_button=PURE_FICTION_NAV_CLICK
+        )
+        nav.add_state(
+            KEYWORDS_DUNGEON_NAV.Apocalyptic_Shadow,
+            check_button=APOCALYPTIC_SHADOW_NAV_CHECK,
+            click_button=APOCALYPTIC_SHADOW_NAV_CLICK
         )
         return nav
 

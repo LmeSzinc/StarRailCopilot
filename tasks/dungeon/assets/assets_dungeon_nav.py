@@ -3,6 +3,40 @@ from module.base.button import Button, ButtonWrapper
 # This file was auto-generated, do not modify it manually. To generate:
 # ``` python -m dev_tools.button_extract ```
 
+APOCALYPTIC_SHADOW_NAV_CHECK = ButtonWrapper(
+    name='APOCALYPTIC_SHADOW_NAV_CHECK',
+    cn=Button(
+        file='./assets/cn/dungeon/nav/APOCALYPTIC_SHADOW_NAV_CHECK.png',
+        area=(144, 586, 239, 608),
+        search=(124, 566, 259, 628),
+        color=(89, 81, 65),
+        button=(144, 586, 239, 608),
+    ),
+    en=Button(
+        file='./assets/en/dungeon/nav/APOCALYPTIC_SHADOW_NAV_CHECK.png',
+        area=(144, 588, 382, 612),
+        search=(124, 568, 402, 632),
+        color=(77, 70, 58),
+        button=(144, 588, 382, 612),
+    ),
+)
+APOCALYPTIC_SHADOW_NAV_CLICK = ButtonWrapper(
+    name='APOCALYPTIC_SHADOW_NAV_CLICK',
+    cn=Button(
+        file='./assets/cn/dungeon/nav/APOCALYPTIC_SHADOW_NAV_CLICK.png',
+        area=(144, 586, 239, 608),
+        search=(124, 566, 259, 628),
+        color=(158, 158, 158),
+        button=(144, 586, 239, 608),
+    ),
+    en=Button(
+        file='./assets/en/dungeon/nav/APOCALYPTIC_SHADOW_NAV_CLICK.png',
+        area=(144, 588, 383, 612),
+        search=(124, 568, 403, 632),
+        color=(178, 178, 178),
+        button=(144, 588, 383, 612),
+    ),
+)
 BUILD_TARGET_CHECK = ButtonWrapper(
     name='BUILD_TARGET_CHECK',
     cn=Button(
@@ -241,6 +275,40 @@ ECHO_OF_WAR_CLICK = ButtonWrapper(
         button=(145, 550, 199, 569),
     ),
 )
+FORGOTTEN_HALL_NAV_CHECK = ButtonWrapper(
+    name='FORGOTTEN_HALL_NAV_CHECK',
+    cn=Button(
+        file='./assets/cn/dungeon/nav/FORGOTTEN_HALL_NAV_CHECK.png',
+        area=(144, 386, 239, 408),
+        search=(124, 366, 259, 428),
+        color=(90, 81, 66),
+        button=(144, 386, 239, 408),
+    ),
+    en=Button(
+        file='./assets/en/dungeon/nav/FORGOTTEN_HALL_NAV_CHECK.png',
+        area=(145, 388, 313, 412),
+        search=(125, 368, 333, 432),
+        color=(76, 69, 58),
+        button=(145, 388, 313, 412),
+    ),
+)
+FORGOTTEN_HALL_NAV_CLICK = ButtonWrapper(
+    name='FORGOTTEN_HALL_NAV_CLICK',
+    cn=Button(
+        file='./assets/cn/dungeon/nav/FORGOTTEN_HALL_NAV_CLICK.png',
+        area=(144, 386, 239, 408),
+        search=(124, 366, 259, 428),
+        color=(157, 157, 157),
+        button=(144, 386, 239, 408),
+    ),
+    en=Button(
+        file='./assets/en/dungeon/nav/FORGOTTEN_HALL_NAV_CLICK.png',
+        area=(145, 388, 313, 412),
+        search=(125, 368, 333, 432),
+        color=(177, 177, 177),
+        button=(145, 388, 313, 412),
+    ),
+)
 ORNAMENT_EXTRACTION_CHECK = ButtonWrapper(
     name='ORNAMENT_EXTRACTION_CHECK',
     cn=Button(
@@ -273,6 +341,40 @@ ORNAMENT_EXTRACTION_CLICK = ButtonWrapper(
         search=(124, 268, 280, 327),
         color=(163, 162, 163),
         button=(144, 288, 260, 307),
+    ),
+)
+PURE_FICTION_NAV_CHECK = ButtonWrapper(
+    name='PURE_FICTION_NAV_CHECK',
+    cn=Button(
+        file='./assets/cn/dungeon/nav/PURE_FICTION_NAV_CHECK.png',
+        area=(144, 486, 239, 508),
+        search=(124, 466, 259, 528),
+        color=(99, 89, 71),
+        button=(144, 486, 239, 508),
+    ),
+    en=Button(
+        file='./assets/en/dungeon/nav/PURE_FICTION_NAV_CHECK.png',
+        area=(145, 488, 285, 507),
+        search=(125, 468, 305, 527),
+        color=(83, 76, 62),
+        button=(145, 488, 285, 507),
+    ),
+)
+PURE_FICTION_NAV_CLICK = ButtonWrapper(
+    name='PURE_FICTION_NAV_CLICK',
+    cn=Button(
+        file='./assets/cn/dungeon/nav/PURE_FICTION_NAV_CLICK.png',
+        area=(144, 486, 239, 508),
+        search=(124, 466, 259, 528),
+        color=(143, 143, 143),
+        button=(144, 486, 239, 508),
+    ),
+    en=Button(
+        file='./assets/en/dungeon/nav/PURE_FICTION_NAV_CLICK.png',
+        area=(145, 488, 285, 507),
+        search=(125, 468, 305, 527),
+        color=(167, 167, 167),
+        button=(145, 488, 285, 507),
     ),
 )
 SIMULATED_UNIVERSE_CHECK = ButtonWrapper(

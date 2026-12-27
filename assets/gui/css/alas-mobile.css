@@ -30,6 +30,12 @@
     grid-template-rows: unset;
 }
 
+[id^="pywebio-scope-arg_container-run-"] {
+    grid-auto-flow: column;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: unset;
+}
+
 [id^="pywebio-scope-arg_container-storage-"] {
     grid-auto-flow: column;
     grid-template-columns: 1fr auto;

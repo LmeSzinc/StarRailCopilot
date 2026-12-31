@@ -298,28 +298,18 @@ class StoredPlannerProxy(BaseModelWithFallback):
         else:
             return remain <= drop * (wave_done + 1)
 
+    def remaining_stamina(self) -> int:
+        if not self.can_daily_farm() or self.item.dungeon is None:
+            return 0
+        return math.ceil(self.progress_remain / self.drop_equivalent_green) * self.combat_cost
+
     @computed_field
     @functools_cached_property
     def eta(self) -> float:
         """
         Estimate remaining days to farm
         """
-        if not self.can_daily_farm():
-            return 0.
-        if self.item.dungeon is None:
-            return 0.
-        if self.item.is_ItemWeekly:
-            return 0.
-
-        remain = self.progress_remain
-        cost = self.combat_cost
-        drop = self.drop_equivalent_green
-
-        # if self.item.is_ItemWeekly:
-        #     weeks = math.ceil(remain / drop / 3)
-        #     return weeks * 7
-        stamina = math.ceil(remain / drop) * cost
-        return round(stamina / 240, 1)
+        return round(self.remaining_stamina() / 240, 1)
 
     def update(self, time=False):
         for attr in SET_ROW_EXCLUDE:
@@ -557,13 +547,14 @@ class PlannerProgressParser:
             float: Progress percentage
             float: ETA in days
         """
-        eta = 0.
+        stamina = 0
         progress_current = 0.
         progress_total = 0.
         for row in self.rows.values():
             if not row.can_daily_farm():
                 continue
-            eta += row.eta
+            # Per-item estimates are rounded for display, so add the stamina costs instead.
+            stamina += row.remaining_stamina()
             cost = row.combat_cost
             drop = row.drop_equivalent_green
             current = row.progress_current / drop * cost
@@ -575,7 +566,7 @@ class PlannerProgressParser:
             progress = round(progress_current / progress_total * 100, 2)
         except ZeroDivisionError:
             progress = 100.
-        return progress, eta
+        return progress, stamina / 240
 
     def iter_row_to_farm(self, need_farm=True) -> t.Iterable[StoredPlannerProxy]:
         """
@@ -716,7 +707,13 @@ class PlannerMixin(UI):
             # print(progress, eta)
             # Set overall
             self.config.stored.PlannerOverall.value = f'{progress:.2f}%'
-            self.config.stored.PlannerOverall.comment = f'<{eta:.1f}d'
+            if not eta:
+                comment = ''
+            elif eta < 0.1:
+                comment = '<0.1d'
+            else:
+                comment = f'{eta:.1f}d'
+            self.config.stored.PlannerOverall.comment = comment
 
         del_cached_property(self, 'planner')
 

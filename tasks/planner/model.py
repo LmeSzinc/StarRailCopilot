@@ -396,18 +396,14 @@ class StoredPlannerProxy(BaseModelWithFallback):
             if item != self.item:
                 raise ScriptError(
                     f'load_value_total: Trying to load {item} into {self} but they are different items')
+        # Targets add up, but both scans use the same inventory. Keep the latest count.
         if self.item.has_group_base:
             if not self.item.is_rarity_purple:
                 raise ScriptError(
                     f'load_value_total: Trying to load {item} into {self} but self is not in rarity purple')
-            # Add `total` only
-            # `synthesize` will be updated later
-            # `value` remains unchanged since you still having that many items
             self.total.add(row.total)
         else:
-            self.value += row.value
             self.total += row.total
-            self.synthesize += row.synthesize
 
     def can_daily_farm(self):
         """

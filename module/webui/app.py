@@ -633,7 +633,8 @@ class AlasGUI(Frame):
 
         if self.scope_expired_then_add("pending_task", [
             alive,
-            self.alas_config.pending_task
+            self.alas_config.pending_task,
+            waiting,
         ]):
             clear("running_tasks")
             clear("pending_tasks")

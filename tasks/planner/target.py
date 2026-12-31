@@ -92,7 +92,7 @@ class PlannerTarget(PlannerSelect, PlannerTrace, PlannerScan):
             self.planner_insight_character()
             self.planner_character_enter()
             self.select_planner_cone(target=cone)
-            self.character_set_level(level=self.config.PlannerTarget_CharacterLevel, level_button=CHARACTER_LEVEL)
+            self.character_set_level(level=self.config.PlannerTarget_ConeLevel, level_button=CHARACTER_LEVEL)
 
         # calculate
         self.planner_start_calculate()

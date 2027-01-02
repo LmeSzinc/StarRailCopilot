@@ -1,4 +1,5 @@
 import codecs
+import json
 import os
 import re
 import typing as t
@@ -205,6 +206,23 @@ class Emulator(EmulatorBase):
         except FileNotFoundError:
             return ''
 
+    @staticmethod
+    def mumu12_config_serial(folder):
+        """
+        Read ADB serial from MuMu 12 configs/vm_config.json.
+        MuMu 6 stores port forwarding in vm_config.json and may remove or reset .nemu.
+        """
+        file = os.path.join(folder, 'configs', 'vm_config.json')
+        try:
+            with open(file, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+            port = int(data['vm']['nat']['port_forward']['adb']['host_port'])
+            if 1024 <= port <= 65535:
+                return f'127.0.0.1:{port}'
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+        return ''
+
     def iter_instances(self):
         """
         Yields:
@@ -302,25 +320,25 @@ class Emulator(EmulatorBase):
         elif self == Emulator.MuMuPlayer12:
             # vms/MuMuPlayer-12.0-0
             for folder in self.list_folder('../vms', is_dir=True):
-                for file in iter_folder(folder, ext='.nemu'):
-                    serial = Emulator.vbox_file_to_serial(file)
-                    name = os.path.basename(folder)
-                    if serial:
-                        yield EmulatorInstance(
-                            serial=serial,
-                            name=name,
-                            path=self.path,
-                        )
-                    # Fix for MuMu12 v4.0.4, default instance of which has no forward record in vbox config
-                    else:
-                        instance = EmulatorInstance(
-                            serial=serial,
-                            name=name,
-                            path=self.path,
-                        )
-                        if instance.MuMuPlayer12_id:
-                            instance.serial = f'127.0.0.1:{16384 + 32 * instance.MuMuPlayer12_id}'
-                            yield instance
+                name = os.path.basename(folder)
+                instance = EmulatorInstance(
+                    serial='',
+                    name=name,
+                    path=self.path,
+                )
+                # Prefer host_port from vm_config.json, fallback to .nemu records
+                serial = self.mumu12_config_serial(folder)
+                if not serial:
+                    for file in iter_folder(folder, ext='.nemu'):
+                        serial = Emulator.vbox_file_to_serial(file)
+                        if serial:
+                            break
+                # Also handle missing .nemu or missing forward record (MuMu12 v4.0.4 / MuMu 6+)
+                if not serial and instance.MuMuPlayer12_id is not None:
+                    serial = f'127.0.0.1:{16384 + 32 * instance.MuMuPlayer12_id}'
+                if serial:
+                    instance.serial = serial
+                    yield instance
         elif self == Emulator.MEmuPlayer:
             # ./MemuHyperv VMs/{name}/{name}.memu
             for folder in self.list_folder('./MemuHyperv VMs', is_dir=True):

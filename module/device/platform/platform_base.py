@@ -159,8 +159,14 @@ class PlatformBase(Connection, EmulatorManagerBase):
         # Search by serial
         select = instances.select(**search_args)
         if select.count == 0:
-            logger.warning(f'No emulator instance with {search_args}, serial invalid')
-            return None
+            # MuMu12 may switch its ADB port (e.g. 16384 -> 16385) or store a different
+            # host_port in vm_config.json. Pair serial with instance_id before giving up.
+            instance_id = serial_to_id(serial) if serial else None
+            if instance_id is not None:
+                select = instances.select(MuMuPlayer12_id=instance_id)
+            if select.count == 0:
+                logger.warning(f'No emulator instance with {search_args}, serial invalid')
+                return None
         if select.count == 1:
             instance = select[0]
             logger.hr('Emulator instance', level=2)

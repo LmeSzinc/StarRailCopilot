@@ -4,7 +4,7 @@ import subprocess
 
 import psutil
 
-from module.base.decorator import run_once
+from module.base.decorator import del_cached_property, run_once
 from module.base.timer import Timer
 from module.device.connection import AdbDeviceWithStatus
 from module.device.platform.platform_base import PlatformBase
@@ -224,7 +224,7 @@ class PlatformWindows(PlatformBase, EmulatorManager):
         logger.info(f'Current window: {current_window}')
 
         def adb_connect():
-            m = self.adb_client.connect(self.serial)
+            m = self.adb_client.connect(serial)
             if 'connected' in m:
                 # Connected to 127.0.0.1:59865
                 # Already connected to 127.0.0.1:59865
@@ -285,6 +285,14 @@ class PlatformWindows(PlatformBase, EmulatorManager):
                 adb_connect()
                 continue
             show_online(devices.first_or_none())
+
+            # MuMu12 may bind a different ADB port than configured, use the online one
+            if self.serial != serial:
+                del_cached_property(self, 'adb')
+                del_cached_property(self, 'port')
+                del_cached_property(self, 'is_mumu12_family')
+                del_cached_property(self, 'is_mumu_family')
+                self.serial = serial
 
             # Check command availability
             try:
